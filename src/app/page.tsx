@@ -24,6 +24,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
+import { HomeVideo } from "@/components/home-video";
 import { SiteCredit } from "@/components/site-credit";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://willowtherapy.ca";
@@ -107,6 +108,19 @@ const jsonLd = {
             "For a small group practice. Up to 6 staff accounts, 14-day free trial, no credit card required.",
         },
       ],
+    },
+    {
+      // The click-to-play video under the hero (components/home-video.tsx).
+      "@type": "VideoObject",
+      "@id": `${SITE_URL}/#video`,
+      name: "What is Willow?",
+      description:
+        "A quick tour of Willow, practice management software for Ontario therapists: scheduling, notes, and billing in one place.",
+      thumbnailUrl: `${SITE_URL}/marketing/calendar-shot.png`,
+      uploadDate: "2026-11-07",
+      duration: "PT1M40S",
+      embedUrl: "https://www.youtube-nocookie.com/embed/Q24TSIUFaZg",
+      contentUrl: "https://www.youtube.com/watch?v=Q24TSIUFaZg",
     },
     {
       "@type": "FAQPage",
@@ -334,6 +348,21 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Product video: right under the hero so the headline and CTAs stay first */}
+      <section className="border-t border-border bg-surface-2">
+        <div className="mx-auto max-w-4xl px-6 py-14 sm:py-16">
+          <div className="mb-7 text-center">
+            <h2 className="text-[24px] font-bold tracking-tight text-foreground sm:text-[28px]">
+              See Willow in under two minutes
+            </h2>
+            <p className="mx-auto mt-2 max-w-[52ch] text-[15px] leading-relaxed text-text-2">
+              A quick tour of how scheduling, notes, and billing fit together in one place.
+            </p>
+          </div>
+          <HomeVideo />
         </div>
       </section>
 

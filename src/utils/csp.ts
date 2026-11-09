@@ -89,3 +89,8 @@ export const STATIC_CSP = [
   "manifest-src 'self'",
   "upgrade-insecure-requests",
 ].join("; ");
+
+// The home page alone embeds a click-to-play YouTube video (home-video.tsx),
+// so it is the only page whose policy lets a frame load, and only from the
+// cookieless YouTube domain.
+export const HOME_CSP = STATIC_CSP.replace("frame-src 'none'", "frame-src https://www.youtube-nocookie.com");

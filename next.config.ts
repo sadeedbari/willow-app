@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { STATIC_CSP, STATIC_CSP_PATHS } from "./src/utils/csp";
+import { HOME_CSP, STATIC_CSP, STATIC_CSP_PATHS } from "./src/utils/csp";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
       },
       ...STATIC_CSP_PATHS.map((source) => ({
         source,
-        headers: [{ key: "Content-Security-Policy", value: STATIC_CSP }],
+        headers: [{ key: "Content-Security-Policy", value: source === "/" ? HOME_CSP : STATIC_CSP }],
       })),
     ];
   },
