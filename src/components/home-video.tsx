@@ -26,7 +26,7 @@ export function HomeVideo() {
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            aria-label="Play the video: What is Willow? (1 minute 40 seconds)"
+            aria-label="Play the video: What is Willow? (2 minutes)"
             className="group absolute inset-0 flex h-full w-full flex-col items-center justify-center gap-4 text-white"
             style={{
               background:
@@ -41,7 +41,7 @@ export function HomeVideo() {
             <span className="text-center">
               <span className="block text-[20px] font-bold tracking-tight sm:text-[26px]">What is Willow?</span>
               <span className="mt-1 block text-[13.5px] text-white/80 sm:text-[15px]">
-                Watch a 1 minute 40 second walkthrough
+                Watch the 2 minute walkthrough
               </span>
             </span>
           </button>

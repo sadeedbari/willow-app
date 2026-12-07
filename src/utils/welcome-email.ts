@@ -9,6 +9,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://willowtherapy.ca";
 // Constants, not env: the address has to be on the verified sending domain.
 const WELCOME_FROM = "Willow Practice Management <info@willowtherapy.ca>";
 const WELCOME_REPLY_TO = "info@willowtherapy.ca";
+const VIDEO_URL = "https://youtu.be/Q24TSIUFaZg";
 const WALKTHROUGH_URL = "https://tempo.sulosystems.com/sulo-systems?service=application-walkthrough";
 
 const FONT = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
@@ -63,7 +64,7 @@ export function buildWelcomeEmail(details: {
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Welcome to Willow</title></head>
 <body style="margin:0;padding:0;background:#f4f7f6;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f4f7f6;">Welcome to Willow. Here is a 10-minute way to get started, and I'm happy to walk you through it.</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f4f7f6;">Welcome to Willow. It takes 10 minutes to start, and I'm happy to walk you through it.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7f6;"><tr><td align="center" style="padding:28px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #dfe9e6;">
   <tr><td style="background:#e7f3ef;padding:26px 32px;border-bottom:1px solid #d3e6e0;">
@@ -75,9 +76,10 @@ export function buildWelcomeEmail(details: {
   <tr><td style="padding:32px 32px 8px 32px;font-family:${FONT};color:#1f2b28;font-size:16px;line-height:1.6;">
     <h1 style="margin:0 0 16px 0;font-size:26px;line-height:1.25;font-weight:700;color:#1f2b28;letter-spacing:-0.015em;">${first ? `Welcome to Willow, ${escapeHtml(first)}.` : "Welcome to Willow."}</h1>
     <p style="margin:0 0 16px 0;">Thank you for choosing Willow for <strong>${practice}</strong>. I'm Sadeed, part of the team that built it, and I'm glad you're here.</p>
-    <p style="margin:0 0 22px 0;">${trialLine}</p>
+    <p style="margin:0 0 16px 0;">${trialLine}</p>
+    <p style="margin:0 0 22px 0;">Want a quick look at what Willow can do first? <a href="${VIDEO_URL}" style="color:#2e6e5f;font-weight:700;text-decoration:underline;">Watch the 2 minute &ldquo;What is Willow?&rdquo; video</a>.</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px 0;"><tr><td style="background:#e7f3ef;border:1px solid #cfe5de;border-radius:12px;padding:18px 20px;font-family:${FONT};font-size:16px;line-height:1.55;color:#1f2b28;"><strong style="color:#2e6e5f;">I'd be happy to give you a quick walkthrough.</strong><br>Fifteen minutes on a call or video, whenever suits you. I can also help you get your client list in if you're coming from another system. <a href="${WALKTHROUGH_URL}" style="color:#2e6e5f;font-weight:700;text-decoration:underline;">Book a walkthrough time here</a>, or just reply to this email.</td></tr></table>
-    <h2 style="margin:0 0 12px 0;font-size:18px;line-height:1.3;font-weight:700;color:#2e6e5f;">A 10-minute way to start</h2>
+    <h2 style="margin:0 0 12px 0;font-size:18px;line-height:1.3;font-weight:700;color:#2e6e5f;">It takes 10 minutes to start</h2>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px 0;">
       ${step(1, false, "<strong>Add a client.</strong> Open <em>Clients</em> and add one person, even a test one, to see how a record looks.")}
       ${step(2, false, "<strong>Set your weekly hours.</strong> Your calendar and online booking both use them, so it's worth doing early.")}
