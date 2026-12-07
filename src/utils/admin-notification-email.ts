@@ -1,4 +1,5 @@
 import { sendEmail } from "@/utils/resend/send";
+import { escapeHtml } from "@/utils/escape-html";
 
 // Where Sulo Systems (not a practice) hears about product-level events --
 // distinct from RESEND_FROM_EMAIL, which is who these emails are sent *as*.
@@ -19,9 +20,9 @@ export async function sendNewPracticeSignupEmail(details: {
     html: `
       <p>A new practice just signed up.</p>
       <ul>
-        <li><strong>Practice:</strong> ${details.practiceName}</li>
-        <li><strong>Owner:</strong> ${details.ownerFullName}</li>
-        <li><strong>Email:</strong> ${details.ownerEmail}</li>
+        <li><strong>Practice:</strong> ${escapeHtml(details.practiceName)}</li>
+        <li><strong>Owner:</strong> ${escapeHtml(details.ownerFullName)}</li>
+        <li><strong>Email:</strong> ${escapeHtml(details.ownerEmail)}</li>
       </ul>
       <p>They're on the standard 14-day free trial.</p>
     `,

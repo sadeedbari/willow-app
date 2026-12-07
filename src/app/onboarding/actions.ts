@@ -2,8 +2,10 @@
 
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { friendlyErrorMessage } from "@/utils/friendly-error";
 import { sendNewPracticeSignupEmail } from "@/utils/admin-notification-email";
+import { sendWelcomeEmail } from "@/utils/welcome-email";
 
 export async function createPractice(formData: FormData) {
   const practiceName = formData.get("practiceName") as string;
@@ -33,10 +35,29 @@ export async function createPractice(formData: FormData) {
   }
 
   if (user.email) {
+    const ownerEmail = user.email;
+
+    // The trial end date as the database actually set it, so a promo code
+    // that lengthened the trial shows up correctly in the welcome email.
+    const { data: practice } = await supabase
+      .from("practices")
+      .select("trial_ends_at")
+      .limit(1)
+      .maybeSingle();
+    const trialEndsAt = practice?.trial_ends_at ?? null;
+
     await sendNewPracticeSignupEmail({
       practiceName,
       ownerFullName,
-      ownerEmail: user.email,
+      ownerEmail,
+    });
+
+    // The founder's welcome to the new owner. after() sends it right after the
+    // redirect response, so onboarding doesn't wait on it; best-effort, like the
+    // notice above. This action only gets here once per account (the RPC above
+    // refuses a second practice), so there is no repeat-send to guard against.
+    after(async () => {
+      await sendWelcomeEmail({ ownerEmail, ownerFullName, practiceName, trialEndsAt });
     });
   }
 

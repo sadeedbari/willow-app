@@ -47,6 +47,7 @@ export async function sendEmail({
   attachments,
   replyTo,
   fromName,
+  from,
 }: {
   to: string;
   subject: string;
@@ -54,6 +55,10 @@ export async function sendEmail({
   attachments?: Array<{ filename: string; content: Buffer }>;
   replyTo?: string;
   fromName?: string | null;
+  // A complete From header, for the rare email that comes from a specific
+  // Willow mailbox (the welcome email, from info@willowtherapy.ca). Only ever
+  // pass a constant, never user input -- unlike `fromName`, it isn't sanitized.
+  from?: string;
 }): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -69,7 +74,7 @@ export async function sendEmail({
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: fromHeader(fromName),
+        from: from ?? fromHeader(fromName),
         to,
         subject,
         html,
