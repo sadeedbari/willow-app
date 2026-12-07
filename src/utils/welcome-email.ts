@@ -7,7 +7,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://willowtherapy.ca";
 // The founder's personal welcome. It comes from the Willow mailbox people can
 // actually reply to (info@willowtherapy.ca), not the no-reply sending address.
 // Constants, not env: the address has to be on the verified sending domain.
-const WELCOME_FROM = "Sadeed from Willow <info@willowtherapy.ca>";
+const WELCOME_FROM = "Willow Practice Management <info@willowtherapy.ca>";
 const WELCOME_REPLY_TO = "info@willowtherapy.ca";
 const WALKTHROUGH_URL = "https://tempo.sulosystems.com/sulo-systems?service=application-walkthrough";
 
@@ -74,7 +74,7 @@ export function buildWelcomeEmail(details: {
   </td></tr>
   <tr><td style="padding:32px 32px 8px 32px;font-family:${FONT};color:#1f2b28;font-size:16px;line-height:1.6;">
     <h1 style="margin:0 0 16px 0;font-size:26px;line-height:1.25;font-weight:700;color:#1f2b28;letter-spacing:-0.015em;">${first ? `Welcome to Willow, ${escapeHtml(first)}.` : "Welcome to Willow."}</h1>
-    <p style="margin:0 0 16px 0;">Thank you for choosing Willow for <strong>${practice}</strong>. I'm Sadeed, the person who built it, and I'm glad you're here.</p>
+    <p style="margin:0 0 16px 0;">Thank you for choosing Willow for <strong>${practice}</strong>. I'm Sadeed, part of the team that built it, and I'm glad you're here.</p>
     <p style="margin:0 0 22px 0;">${trialLine}</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px 0;"><tr><td style="background:#e7f3ef;border:1px solid #cfe5de;border-radius:12px;padding:18px 20px;font-family:${FONT};font-size:16px;line-height:1.55;color:#1f2b28;"><strong style="color:#2e6e5f;">I'd be happy to give you a quick walkthrough.</strong><br>Fifteen minutes on a call or video, whenever suits you. I can also help you get your client list in if you're coming from another system. <a href="${WALKTHROUGH_URL}" style="color:#2e6e5f;font-weight:700;text-decoration:underline;">Book a walkthrough time here</a>, or just reply to this email.</td></tr></table>
     <h2 style="margin:0 0 12px 0;font-size:18px;line-height:1.3;font-weight:700;color:#2e6e5f;">A 10-minute way to start</h2>
